@@ -1,0 +1,20 @@
+[Unit]
+Description=9Router AI gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root
+Environment=NODE_ENV=production
+Environment=PORT=20128
+Environment=HOSTNAME=127.0.0.1
+Environment=NEXT_PUBLIC_BASE_URL=https://router.example.com
+ExecStart=/usr/local/bin/9router --no-browser --skip-update --host 127.0.0.1 --port 20128
+Restart=on-failure
+RestartSec=5
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
